@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TextNib</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <div>
+          <h1>TextNib</h1>
+          <p class="subtitle">Your saved snippets</p>
+        </div>
+        <span class="brand-mark" aria-hidden="true">T</span>
+      </header>
+
+      <label class="search-label" for="snippet-search">Search snippets</label>
+      <input
+        id="snippet-search"
+        class="search-input"
+        type="search"
+        placeholder="Search text or page title"
+        autocomplete="off"
+      >
+
+      <p id="snippet-status" class="status" role="status" aria-live="polite"></p>
+      <section id="snippet-content" aria-label="Saved snippets" aria-busy="true">
+        <p id="loading-state" class="message">Loading your snippets…</p>
+        <div id="empty-state" class="message empty-state" hidden>
+          <h2>No saved snippets yet</h2>
+          <p>Select text on a webpage and choose <strong>Save</strong> to keep it here.</p>
+        </div>
+        <p id="no-results-state" class="message" hidden>No snippets match your search.</p>
+        <ul id="snippet-list" class="snippet-list"></ul>
+      </section>
+    </main>
+
+    <dialog id="delete-dialog" class="delete-dialog" aria-labelledby="dialog-title">
+      <h2 id="dialog-title">Delete this snippet?</h2>
+      <p>This action can’t be undone.</p>
+      <div class="dialog-actions">
+        <button id="cancel-delete" class="button button-secondary" type="button">Cancel</button>
+        <button id="confirm-delete" class="button button-danger" type="button">Delete</button>
+      </div>
+    </dialog>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
